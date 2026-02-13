@@ -1,0 +1,145 @@
+openapi: 3.0.0
+info:
+  title: Jobs-API
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://temp-jobs-api-pexb.onrender.com/api/v1'
+security:
+  - BearerAuth: []
+paths:
+  /auth/register:
+    post:
+      tags:
+        - Auth
+      summary: Register User
+      security: []
+      responses:
+        '200':
+          description: ''
+          headers: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+            example:
+              name: tom
+              email: tom@gmail.com
+              password: secret
+  /auth/login:
+    post:
+      tags:
+        - Auth
+      summary: Login User
+      security: []
+      responses:
+        '200':
+          description: ''
+          headers: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+            example:
+              email: tom@gmail.com
+              password: secret
+  /jobs:
+    post:
+      tags:
+        - Job
+      summary: Create Job        
+      responses:
+        '200':
+          description: ''
+          headers: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company:
+                  type: string
+                position:
+                  type: string
+            example:
+              company: amazon
+              position: backend dev
+    get:
+      tags:
+        - Job
+      summary: Get All Jobs
+      responses:
+        '200':
+          description: ''
+          headers: {}
+  /jobs/{jobId}:
+    parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the job
+    get:
+      tags:
+        - Job
+      summary: Get Single Job
+      responses:
+        '200':
+          description: Job found successfully
+          headers: {}
+    patch:
+      tags:
+        - Job
+      summary: Update Job
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company:
+                  type: string
+                position:
+                  type: string
+              required:
+                - company
+                - position
+            example:
+              company: miumiu
+              position: designer
+      responses:
+        '200':
+          description: Job updated successfully
+          headers: {}
+    delete:
+      tags:
+        - Job
+      summary: Delete Job
+      responses:
+        '204':
+          description: Job deleted successfully
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
